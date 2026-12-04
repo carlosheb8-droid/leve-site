@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153e35"><meta name="description" content="Calculadora: quando eu chego na minha meta de peso? Informe peso atual, meta e o ritmo das últimas semanas e veja a data estimada, com a faixa e o teto fisiológico."><title>Quando eu chego na minha meta? · calculadora do leve</title><link rel="canonical" href="https://useleveapp.com.br/calculadora/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/fonts.css">
+<meta property="og:title" content="Quando eu chego na minha meta? Calculadora do leve"><meta property="og:description" content="Peso atual, meta e ritmo das últimas semanas: a data estimada, com faixa e teto fisiológico."><meta property="og:url" content="https://useleveapp.com.br/calculadora/">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="header"><a href="/" aria-label="leve, início"><img class="logo" src="/assets/leve.png" alt="leve." width="108" height="46"></a><nav aria-label="Principal"><a href="/#recursos">O app</a><a href="/blog/">Blog</a><a href="/suporte.html">Ajuda <span aria-hidden="true">↗</span></a></nav></header>
+<main id="conteudo" class="document">
+<p class="eyebrow">CALCULADORA</p>
+<h1>Quando eu chego na minha meta?</h1>
+<p>Informe o seu peso de hoje, a meta e quanto você perdeu nas últimas quatro semanas. A conta é a mesma que o leve faz no app, com uma diferença: no app o ritmo vem da linha de tendência das suas pesagens, sem o sobe e desce do dia a dia.</p>
+
+<form class="calc" id="calc" novalidate>
+<label>Peso hoje (kg)<input type="number" inputmode="decimal" step="0.1" min="30" max="300" name="atual" placeholder="ex.: 92,0" required></label>
+<label>Meta (kg)<input type="number" inputmode="decimal" step="0.1" min="30" max="300" name="meta" placeholder="ex.: 78,0" required></label>
+<label>Quanto perdeu nas últimas 4 semanas (kg)<input type="number" inputmode="decimal" step="0.1" min="0" max="30" name="perdeu" placeholder="ex.: 2,4" required></label>
+<button class="button escuro" type="submit">Calcular</button>
+<div class="resultado" id="resultado" hidden aria-live="polite">
+<p class="eyebrow" style="margin-bottom:6px!important">DATA ESTIMADA</p>
+<p class="grande" id="data"></p>
+<p id="faixa"></p>
+<p id="ritmo"></p>
+<p class="small" id="nota"></p>
+</div>
+</form>
+
+<h2>Como a conta é feita</h2>
+<ul>
+<li><strong>Ritmo:</strong> o que você perdeu nas últimas 4 semanas, dividido por 4. É o passo da semana.</li>
+<li><strong>Teto fisiológico:</strong> a data nunca usa um ritmo acima de 1,5% do seu peso por semana. Uma semana muito rápida costuma ser água, não gordura, e a conta avisa quando bate no teto.</li>
+<li><strong>Faixa:</strong> a data mais cedo e a mais tarde consideram o ritmo 20% mais rápido ou mais lento. É a margem que a rotina real tem.</li>
+<li><strong>Estimativa, não promessa.</strong> Dose, sono, proteína e o próprio corpo mudam o ritmo ao longo do tratamento. Quem decide o rumo é você com o seu médico.</li>
+</ul>
+
+<section class="cta-app"><h2>No app, a data se atualiza sozinha.</h2><p>Cada pesagem entra na linha de tendência e a data anda com ela. Quando o ritmo cai, o leve mostra o que olhar antes de se assustar.</p>
+<a class="button light" href="https://apps.apple.com/br/app/id6802487114">Baixar no iPhone <span aria-hidden="true">↗</span></a>
+<form class="lista" data-origem="calculadora" data-plataforma="android" novalidate><label for="email-calc" class="lista-rotulo">Quer saber quando chegar no Android?</label><div class="lista-linha"><input id="email-calc" name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" required><button class="button light" type="submit">Avisar no Android</button></div><p class="lista-nota" aria-live="polite">Enviaremos um e-mail quando o Android estiver disponível.</p></form></section>
+</main>
+<footer><a href="/" aria-label="leve, início"><img class="logo" src="/assets/leve.png" alt="leve." width="108" height="46" loading="lazy"></a><p>O app de quem usa caneta GLP-1.</p><nav aria-label="Rodapé"><a href="/suporte.html">Suporte</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a><a href="/medico/">Para médicos</a><a href="/criadores/">Criadores</a><a href="/imprensa/">Imprensa</a><a href="https://www.instagram.com/useleveapp/" rel="noopener" target="_blank">Instagram</a></nav><small>© 2026 leve. Estimativa educativa. Não é dispositivo médico e não substitui a orientação de quem acompanha você.</small></footer>
+<script src="/site.js" defer></script>
+<script>
+(function(){
+  var TETO_PCT = 1.5, MARGEM = 0.2;
+  var f = document.getElementById('calc'), r = document.getElementById('resultado');
+  var MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  function br(n, d){ return n.toFixed(d).replace('.', ','); }
+  function dataEm(semanas){ var d = new Date(); d.setDate(d.getDate() + Math.round(semanas * 7)); return d.getDate() + ' de ' + MESES[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' de ' + d.getFullYear() : ''); }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var atual = parseFloat(f.atual.value.replace(',', '.')), meta = parseFloat(f.meta.value.replace(',', '.')), perdeu = parseFloat(f.perdeu.value.replace(',', '.'));
+    r.hidden = false;
+    var data = document.getElementById('data'), faixa = document.getElementById('faixa'), ritmo = document.getElementById('ritmo'), nota = document.getElementById('nota');
+    if (!(atual > 0) || !(meta > 0) || isNaN(perdeu)) { data.textContent = 'Faltou um número'; faixa.textContent = ''; ritmo.textContent = ''; nota.textContent = 'Preencha peso, meta e o que perdeu nas últimas 4 semanas.'; return; }
+    if (meta >= atual) { data.textContent = 'Você já está na meta'; faixa.textContent = ''; ritmo.textContent = ''; nota.textContent = 'Se a ideia é manter, o que vale é a tendência de 4 semanas ficar estável.'; return; }
+    var porSemana = perdeu / 4;
+    if (porSemana <= 0.05) { data.textContent = 'Ainda sem data'; faixa.textContent = ''; ritmo.textContent = 'Ritmo abaixo de 50 g por semana.'; nota.textContent = 'Com o peso parado a conta não fecha. Leia "Parei de perder peso" no blog antes de se assustar: quatro semanas é pouco para chamar de platô.'; return; }
+    var teto = atual * TETO_PCT / 100, noTeto = porSemana > teto, usado = Math.min(porSemana, teto);
+    var falta = atual - meta, semanas = falta / usado, cedo = falta / Math.min(usado * (1 + MARGEM), teto), tarde = falta / (usado * (1 - MARGEM));
+    data.textContent = dataEm(semanas);
+    faixa.textContent = 'Entre ' + dataEm(cedo) + ' e ' + dataEm(tarde) + ' (ritmo 20% mais rápido ou mais lento).';
+    ritmo.textContent = 'Faltam ' + br(falta, 1) + ' kg. Ritmo usado: ' + br(usado, 2) + ' kg por semana' + (noTeto ? ' (o seu, de ' + br(porSemana, 2) + ', passa do teto de 1,5% do peso por semana; a conta usa o teto).' : '.');
+    nota.textContent = semanas > 60 ? 'Mais de um ano pela frente: é normal com ritmos suaves. Marcos de 5% e 10% do peso chegam bem antes.' : 'Estimativa, não promessa. Dose, sono e proteína mudam o ritmo ao longo do tratamento.';
+  });
+})();
+</script>
+</body></html>

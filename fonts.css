@@ -1,0 +1,4 @@
+@font-face{font-family:Manrope;src:url('/assets/manrope-500.ttf') format('truetype');font-weight:400 600;font-style:normal;font-display:swap}@font-face{font-family:Manrope;src:url('/assets/manrope-700.ttf') format('truetype');font-weight:700 900;font-style:normal;font-display:swap}:root{font-family:Manrope,Arial,sans-serif}
+/* Keep the skip link hidden in full-page captures and visible on keyboard focus. */
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.document .indice{padding:24px 0;border-block:1px solid var(--line);margin:32px 0}.document .indice ol{columns:2;column-gap:40px}.document .indice li{font-size:15px;break-inside:avoid;margin:0 0 14px}.document .indice a{text-decoration:none}.document .indice a:hover{text-decoration:underline}@media(max-width:640px){.document .indice ol{columns:1}}

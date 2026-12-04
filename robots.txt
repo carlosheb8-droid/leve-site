@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /medico/cartao.html
+Disallow: /r/
+Sitemap: https://useleveapp.com.br/sitemap.xml

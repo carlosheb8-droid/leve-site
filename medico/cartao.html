@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Cartão do consultório · leve</title><link rel="stylesheet" href="/fonts.css">
+<style>
+:root{--paper:#f6f3eb;--ink:#153e35;--muted:#56685f;--mint:#9ce1bc;--line:#d5dbd0}
+body{margin:0;background:#ddd;font-family:Manrope,Arial,sans-serif;color:var(--ink)}
+.folha{width:148mm;height:210mm;margin:24px auto;background:var(--paper);padding:18mm 16mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 60px #0003}
+.marca{font-size:34px;font-weight:700;letter-spacing:-1.5px}.marca span{color:#338361}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:var(--muted);margin:0 0 10px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-1.2px;margin:0 0 12px;font-weight:500}
+p{font-size:14px;line-height:1.55;margin:0 0 10px;color:var(--muted)}
+.passos{margin:14px 0 0;padding-left:18px;font-size:14px;line-height:1.6}
+.qr{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.qr img{width:34mm;height:34mm;border-radius:8px;background:#fff;padding:4px;border:1px solid var(--line)}
+.qr strong{display:block;font-size:16px;color:var(--ink)}
+.codigo{display:inline-block;margin-top:6px;padding:4px 10px;border:1px dashed #338361;border-radius:8px;font-weight:700;color:#338361;font-size:13px}
+.rodape{font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.controles{max-width:148mm;margin:16px auto;display:flex;gap:12px;align-items:center;font-size:14px}
+.controles button{font:inherit;padding:10px 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.controles input{font:inherit;padding:8px 10px;border:1px solid #bbb;border-radius:8px;width:120px}
+@page{size:A5;margin:0}
+@media print{body{background:#fff}.folha{margin:0;box-shadow:none}.controles{display:none}}
+</style></head>
+<body>
+<div class="controles"><button onclick="window.print()">Imprimir (A5)</button></div>
+<div class="folha">
+<div>
+<div class="marca">leve<span>.</span></div>
+<p class="eyebrow" style="margin-top:14mm">PARA A SUA PRÓXIMA CONSULTA</p>
+<h1>Chegue com o seu tratamento organizado.</h1>
+<p>O leve é um app brasileiro para quem faz tratamento com caneta. Ele acompanha o peso, as aplicações e o que você sente, e gera um relatório de duas páginas para trazer na consulta.</p>
+<ol class="passos">
+<li>Baixe o leve no iPhone (Android em breve).</li>
+<li>Registre peso, aplicações e efeitos. Trinta segundos por dia.</li>
+<li>Na véspera da consulta, toque em "Relatório para a consulta" e mande para o seu médico.</li>
+</ol>
+</div>
+<div>
+<div class="qr"><img id="qr" alt="QR code para useleveapp.com.br" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data=https%3A%2F%2Fuseleveapp.com.br%2F%3Fvia%3Dconsultorio"><div><strong>useleveapp.com.br</strong><span style="font-size:13px">Aponte a câmera do celular para o código.</span></div></div>
+<p class="rodape">O leve é um app de registro e organização do tratamento. Não é dispositivo médico, não faz diagnóstico e não substitui a orientação de quem acompanha você. Não indica nem vende medicamentos.</p>
+</div>
+</div>
+<script>
+/* ?via=NOME no endereco do cartao (24/09/2026): cada consultorio imprime o proprio QR, e o painel mostra de qual cartao vieram as visitas. So medicao: o consultorio nao recebe nada por isso. */
+(function(){try{var v=(new URLSearchParams(location.search).get('via')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);if(!v)return;var alvo='https://useleveapp.com.br/?via='+v;document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data='+encodeURIComponent(alvo);}catch(e){}})();
+</script>
+</body></html>

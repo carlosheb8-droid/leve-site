@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Abrindo a App Store · leve</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f3eb;color:#153e35;font-family:Manrope,Arial,sans-serif;text-align:center;padding:24px}
+.marca{font-size:40px;font-weight:700;letter-spacing:-1.5px}.marca span{color:#338361}
+p{color:#56685f;font-size:16px}
+a{color:#338361;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<div class="marca">leve<span>.</span></div>
+<p>Abrindo a App Store.</p>
+<p><a id="ir" href="https://apps.apple.com/br/app/id6802487114">Toque aqui se nada acontecer</a></p>
+</main>
+<script>
+/* LINK CURTO DE PARCEIRO (24/09/2026): useleveapp.com.br/r/?c=cri-ana
+ * Conta o clique (sem identificador que siga a pessoa) e segue para o link de
+ * campanha da Apple com o mesmo nome. O App Store Connect mostra downloads,
+ * vendas e assinaturas por campanha (minimo de 5, com 24 h de atraso). */
+(function () {
+  var URL_SUPABASE = 'https://lwwebsjyaymbbfqrwijc.supabase.co';
+  var CHAVE_PUBLICA = 'sb_publishable_16FuTJjVHXVV_I_tvKLcSw_zm85gGzY';
+  var ct = '';
+  try { ct = (new URLSearchParams(location.search).get('c') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); } catch (e) {}
+  if (!ct) ct = 'link-sem-campanha';
+  var destino = 'https://apps.apple.com/app/apple-store/id6802487114?pt=129308840&ct=' + encodeURIComponent(ct) + '&mt=8';
+  document.getElementById('ir').href = destino;
+  try {
+    fetch(URL_SUPABASE + '/rest/v1/eventos', {
+      method: 'POST', keepalive: true,
+      headers: { apikey: CHAVE_PUBLICA, Authorization: 'Bearer ' + CHAVE_PUBLICA, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ dispositivo: 'site-' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36), evento: 'site_loja_clique', detalhe: { ct: ct, pagina: '/r/' }, versao: 'site', plataforma: 'site' })
+    }).catch(function () {});
+  } catch (e) {}
+  setTimeout(function () { location.replace(destino); }, 120);
+})();
+</script>
+</body>
+</html>
