@@ -28,3 +28,99 @@ footer nav{flex-wrap:wrap;row-gap:4px}
 /* titulo de 04/12/2026 ("O app de quem usa caneta GLP-1.") e mais longo que o anterior: letra menor para ficar em 2 linhas e nao empurrar o botao */
 .hero h1{font-size:clamp(42px,5.55vw,78px)}
 @media(max-width:640px){.hero h1{font-size:44px;letter-spacing:-.05em}}
+
+/* 07/12/2026: capa enxuta (hero com a tela recortada, faixa do presente LEVEPRESENTE, 3 beneficios, confianca, FAQ de 4). Tudo abaixo e so da capa; as outras paginas nao usam estas classes. */
+.button.escuro{background:var(--ink);color:var(--paper)}
+.button.escuro:hover{background:#0d231e}
+.button.menta{background:var(--mint);color:var(--ink)}
+.codigo{font-weight:700;letter-spacing:.03em;white-space:nowrap}
+
+.capa-hero{padding:72px 7% 0;gap:56px;align-items:stretch}
+.capa-hero .hero-copy{align-self:center;padding-bottom:72px}
+.capa-hero .lead{max-width:470px;margin-bottom:36px}
+.capa-hero .button{min-height:60px;padding:18px 28px;font-size:17px}
+.selo-presente{display:inline-flex;align-items:center;gap:4px;border:1px solid #7e9388;border-radius:50px;padding:9px 16px 9px 14px;margin:0 0 30px;font-size:14px;font-weight:600;line-height:1.3;text-decoration:none;color:var(--paper);transition:background .16s}
+.selo-presente:hover{background:#0d231e}
+.selo-presente:focus-visible{outline-color:var(--mint)}
+.capa-hero .product{align-self:end;position:relative}
+.capa-hero .phone{width:340px;padding:10px 10px 0;border-bottom:0;border-radius:46px 46px 0 0;transform:none;box-shadow:0 -6px 70px #05171166}
+.tela-recorte{position:relative;overflow:hidden;border-radius:36px 36px 0 0;aspect-ratio:390/560}
+.tela-recorte::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#153e3500,#153e35 88%)}
+.tela-recorte img{width:100%;margin-top:-52.6%;border-radius:0}
+.capa-hero .product figcaption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;white-space:nowrap;background:#0d231e;color:var(--paper);font-size:12px;line-height:1.3;font-weight:600;padding:8px 14px;border-radius:50px}
+
+.presente{max-width:1400px;margin:20px 20px 0;border-radius:32px;background:#e7eee4;padding:60px 7%;display:grid;grid-template-columns:1fr 1.05fr;gap:28px 70px;scroll-margin-top:20px}
+.presente-titulo{align-self:end}
+.presente h2{font-size:clamp(30px,3.5vw,48px);line-height:1.12;letter-spacing:-.035em;margin:0}
+.presente h2 .codigo{display:inline-block;background:var(--ink);color:var(--paper);font-size:.74em;letter-spacing:.05em;padding:.16em .5em;border-radius:.4em;vertical-align:.08em}
+.presente-passos{grid-column:2;grid-row:1/span 2;align-self:center}
+.presente .passos{margin:0 0 30px}
+.presente .passos li{font-size:18px;line-height:1.45;min-height:40px;padding-top:7px}
+.presente .passos small{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.presente-letra{font-size:13px;line-height:1.6;color:var(--muted);margin:0;padding-top:22px;border-top:1px solid #bdcabe;align-self:start;max-width:520px}
+
+.intro .features h3{margin-top:18px}
+.comida-linha{display:flex;align-items:center;gap:28px;margin:60px 0 0;padding:16px;border:1px solid var(--line);border-radius:24px;background:#fff9}
+.comida-linha img{flex:0 0 auto;width:190px;height:128px;object-fit:cover;object-position:50% 44%;border-radius:14px}
+.comida-linha p{font-size:16px;color:var(--muted);margin:0;max-width:660px}
+.comida-linha strong{display:block;color:var(--ink);font-size:21px;line-height:1.25;font-weight:500;letter-spacing:-.4px;margin-bottom:6px}
+.comida-linha a{color:var(--ink)}
+
+.questions summary{list-style:none;position:relative;padding-right:48px}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:26px;line-height:1;color:#338361;transition:transform .16s}
+.questions details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.questions details:first-child{border-top:1px solid var(--line)}
+.questions .lista{margin:0 0 26px}
+.questions .lista-rotulo{color:var(--muted)}
+.questions .lista input[type=email]{background:#fff;color:var(--ink);border-color:var(--line)}
+.questions .lista input[type=email]::placeholder{color:#8a9a92}
+.questions .lista input[type=email]:focus-visible{outline-color:#338361}
+.questions .lista-nota{color:var(--muted)}
+.questions .lista .button{border:0;font-family:inherit;cursor:pointer}
+
+.closing .button.menta{min-height:60px;padding:18px 28px;font-size:17px}
+
+@media(min-width:901px){.intro{padding-bottom:84px}
+.care{padding-top:84px;padding-bottom:84px}
+}
+@media(min-width:1440px){.presente{margin:20px auto 0}
+}
+@media(max-width:900px){.capa-hero{padding:55px 6% 0;gap:30px}
+.capa-hero .hero-copy{padding-bottom:55px}
+.capa-hero .phone{width:270px;border-radius:40px 40px 0 0}
+.tela-recorte{border-radius:30px 30px 0 0}
+.presente{padding:48px 6%;gap:26px 40px}
+.comida-linha{margin-top:44px}
+}
+@media(max-width:640px){.capa-hero{padding:38px 24px 0;gap:40px}
+.capa-hero .hero-copy{padding-bottom:0}
+.capa-hero h1{font-size:clamp(32px,9.7vw,44px);margin-bottom:20px}
+.capa-hero .lead{margin-bottom:28px}
+.capa-hero .button{width:100%}
+.selo-presente{margin-bottom:24px;font-size:13px}
+.capa-hero .product{padding-top:0}
+.capa-hero .phone{width:264px;transform:none}
+.presente{margin:12px 12px 0;border-radius:26px;padding:38px 24px 30px;grid-template-columns:1fr;gap:26px}
+.presente-passos{grid-column:auto;grid-row:auto}
+.presente .passos li{font-size:17px}
+.presente .button{width:100%}
+.presente-letra{max-width:none}
+.comida-linha{align-items:flex-start;gap:16px;padding:14px;margin-top:36px}
+.comida-linha img{width:88px;height:88px;object-position:50% 52%;border-radius:12px}
+.comida-linha p{font-size:15px;line-height:1.55}
+.comida-linha strong{font-size:18px}
+.closing .button.menta{width:100%;max-width:340px}
+.capa-fim h2{font-size:clamp(32px,10vw,42px)}
+}
+@media(max-width:360px){.comida-linha{display:block;padding:12px 12px 18px}
+.comida-linha img{width:100%;height:132px;object-position:50% 50%;margin-bottom:16px}
+.comida-linha p{padding:0 6px}
+}
+@media(max-width:360px){.capa-hero{margin:0 8px;padding:34px 20px 0}
+.presente{margin:8px 8px 0;padding:34px 20px 28px}
+.capa-hero .phone{width:236px}
+}
+@media(prefers-reduced-motion:reduce){.selo-presente,.questions summary::after{transition:none}
+}
+.tela-recorte img.tela-efeitos{margin-top:0}
